@@ -1,6 +1,6 @@
 # INED Buddy
 
-INED Buddy is a French-first academic study workspace for MDO students. The existing static frontend is served by a small Node.js development server; its AI endpoint runs server-side and reads provider credentials from `.env`.
+INED Buddy is a French-first AI study assistant for first-year students in the Management digital des organisations (MDO) program at INED. It helps students understand course concepts and organize revision. The existing static frontend is served by a small Node.js development server; its AI endpoint runs server-side and reads provider credentials from `.env`.
 
 ## Run locally
 
