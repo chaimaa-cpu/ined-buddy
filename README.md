@@ -28,7 +28,7 @@ The `api/chat.js` handler is a Vercel serverless function. In Vercel, set `LLM_A
 
 - Academic dashboard with activity-derived counts
 - AI tutor with five teaching styles, conversation history and search
-- User-configured course list and study planner
+- MDO 1re année reference library with semester 1 and 2 modules, documented instructors, and study planner
 - Local flashcards and concept explanations through the tutor
 - Text/Markdown document import and document questions
 - AI-generated timed multiple-choice practice, with locally saved results
@@ -37,4 +37,4 @@ The `api/chat.js` handler is a Vercel serverless function. In Vercel, set `LLM_A
 
 ## Current storage and limits
 
-Student data is stored in the current browser's `localStorage`; there are no student accounts or shared database yet. Community drafts are private on that device. Course names and official academic dates are intentionally not prefilled as verified facts. This version accepts `.txt` and `.md` study files; it does not extract PDF content. AI answers and generated questions should be checked against official course materials.
+Student data is stored in the current browser's `localStorage`; there are no student accounts or shared database yet. Community drafts are private on that device. The MDO reference data in the app is based on the student-provided module list, the 2026-2027 S1 timetable and annual DUT 1 calendar, plus the 2025-2026 S2 timetable. S2 instructor assignments are labeled as prior-year references and are not confirmed for 2026-2027. The validation thresholds displayed in the app were provided by the student and should be checked against the official study regulations. This version accepts `.txt` and `.md` study files; it does not extract PDF content. AI answers and generated questions should be checked against official course materials.
