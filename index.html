@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>INED Buddy v1.3</title>
+<title>INED Buddy — Espace étudiant</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Markdown + Code highlighting -->
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css">
 <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
 
@@ -31,6 +32,14 @@
   .sidebar{width:260px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;transition:margin .25s}
   .sidebar.hidden{margin-left:-260px}
   .sb-header{padding:14px;border-bottom:1px solid var(--border);display:flex;gap:8px}
+  .sb-tools{padding:10px 12px 0}
+  .nav-list{padding:10px 8px;border-bottom:1px solid var(--border)}
+  .nav-link{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:9px 10px;border-radius:8px;color:var(--muted);font-size:13px;margin:2px 0;transition:.15s}
+  .nav-link:hover,.nav-link.active{background:var(--panel-2);color:var(--text)}
+  .nav-link.active{box-shadow:inset 2px 0 var(--accent)}
+  .nav-label{padding:12px 10px 4px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+  .search-input{width:100%;padding:9px 11px;background:var(--bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font:inherit;font-size:13px;outline:none}
+  .search-input:focus{border-color:var(--accent)}
   .btn-new{flex:1;background:var(--panel-2);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:10px;font-weight:500;display:flex;align-items:center;gap:8px;justify-content:center;transition:.15s}
   .btn-new:hover{background:var(--border)}
   .sb-list{flex:1;overflow-y:auto;padding:8px}
@@ -48,6 +57,7 @@
   .main{flex:1;display:flex;flex-direction:column;min-width:0}
   .topbar{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;background:var(--panel)}
   .topbar h1{font-size:15px;font-weight:600;flex:1}
+  .topbar select{background:var(--panel-2);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:8px 10px;font:inherit;font-size:12px;max-width:190px}
   .icon-btn{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.15s}
   .icon-btn:hover{background:var(--panel-2);color:var(--text)}
   .chat{flex:1;overflow-y:auto;padding:24px 0}
@@ -105,6 +115,30 @@
   .stop-btn{background:var(--danger)}
   .stop-btn:hover{background:#dc2626}
   .hint{text-align:center;font-size:11px;color:var(--muted);margin-top:8px}
+  .page-content{flex:1;overflow:auto;padding:28px clamp(16px,4vw,56px)}
+  .page-wrap{max-width:1120px;margin:auto}
+  .page-eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .page-title{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em;margin-bottom:8px}
+  .page-subtitle{color:var(--muted);line-height:1.6;margin-bottom:26px}
+  .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;min-width:0}
+  .card h3{font-size:15px;margin-bottom:8px}.card p{color:var(--muted);font-size:13px;line-height:1.6}
+  .span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+  .metric{font-size:30px;font-weight:700;letter-spacing:-.04em;margin:10px 0 3px}.metric-label{font-size:12px;color:var(--muted)}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row-between{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .action{background:var(--accent);color:#fff;padding:10px 14px;border-radius:9px;font-weight:600;font-size:13px}.action:hover{background:var(--accent-2)}
+  .secondary{padding:9px 12px;border-radius:9px;border:1px solid var(--border);background:var(--panel-2);font-size:13px}
+  .field{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:9px;color:var(--text);padding:11px;font:inherit;font-size:13px;outline:none}.field:focus{border-color:var(--accent)}
+  .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+  .list{display:grid;gap:9px;margin-top:14px}.list-item{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}
+  .list-item input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}.list-item .grow{flex:1;min-width:0}.muted{color:var(--muted);font-size:12px}.tag{padding:4px 8px;border-radius:99px;background:var(--panel-2);color:var(--muted);font-size:11px}
+  .notice{padding:12px;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;color:var(--muted);font-size:12px;line-height:1.55;margin:14px 0}
+  .flashcard{min-height:180px;display:grid;place-items:center;text-align:center;cursor:pointer;background:linear-gradient(145deg,var(--panel),var(--panel-2));border:1px solid var(--border);border-radius:16px;padding:24px;font-size:20px;font-weight:600}
+  .toast{position:fixed;right:20px;bottom:20px;background:var(--panel-2);border:1px solid var(--border);padding:12px 16px;border-radius:10px;z-index:1200;box-shadow:0 10px 35px #0005}
+  .empty{padding:22px;border:1px dashed var(--border);border-radius:12px;color:var(--muted);font-size:13px;text-align:center;line-height:1.6}
+  .bar-track{height:8px;background:var(--panel-2);border-radius:99px;overflow:hidden;min-width:100px;flex:1}.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),#39c5d3);border-radius:99px}
+@media(max-width:900px){.span-3,.span-4{grid-column:span 6}.span-8{grid-column:span 12}}
+@media(max-width:600px){.span-3,.span-4,.span-6{grid-column:span 12}.page-content{padding:20px 14px}.topbar select{max-width:130px}.form-grid{grid-template-columns:1fr}}
 @media(max-width:768px){
   .sidebar{
     position:fixed !important;
@@ -153,9 +187,24 @@
         Nouvelle conversation
       </button>
     </div>
+    <nav class="nav-list" id="appNav" aria-label="Navigation principale">
+      <div class="nav-label">Espace étudiant</div>
+      <button class="nav-link active" data-page="home">⌂ <span>Tableau de bord</span></button>
+      <button class="nav-link" data-page="tutor">✦ <span>Tuteur IA</span></button>
+      <button class="nav-link" data-page="courses">▤ <span>Mes cours</span></button>
+      <button class="nav-link" data-page="documents">▧ <span>Documents</span></button>
+      <button class="nav-link" data-page="mindlab">✺ <span>Mind Lab</span></button>
+      <button class="nav-link" data-page="exams">◷ <span>Examens</span></button>
+      <button class="nav-link" data-page="challenges">◇ <span>Défis INED</span></button>
+      <button class="nav-link" data-page="planner">▦ <span>Planning</span></button>
+      <button class="nav-link" data-page="progress">↗ <span>Ma progression</span></button>
+      <button class="nav-link" data-page="community">◎ <span>Communauté</span></button>
+      <button class="nav-link" data-page="settings">⚙ <span>Profil & réglages</span></button>
+    </nav>
+    <div class="sb-tools"><input class="search-input" id="searchConversations" type="search" placeholder="⌕  Rechercher une conversation" aria-label="Rechercher une conversation"></div>
     <div class="sb-list" id="convList"></div>
     <div class="sb-footer">
-      <span>INED Buddy v1.3</span>
+      <span>INED Buddy · Espace étudiant</span>
       <button class="theme-toggle" id="themeBtn">🌙 Sombre</button>
     </div>
   </aside>
@@ -164,15 +213,19 @@
       <button class="icon-btn" id="toggleSidebar" title="Menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
-      <h1 id="chatTitle">INED Buddy</h1>
+      <h1 id="chatTitle">Tableau de bord</h1>
+      <select id="tutorMode" aria-label="Mode du tuteur" title="Choisir un style de tutorat">
+        <option value="professor">🎓 Professeur</option><option value="simple">🌱 Simple</option><option value="coach">💪 Coach</option><option value="examiner">📝 Examinateur</option><option value="quick">⚡ Rapide</option>
+      </select>
       <button class="icon-btn" id="renameBtn" title="Renommer">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
       </button>
     </div>
-    <div class="chat" id="chat">
+    <section class="page-content" id="pageContent"><div id="pageMount" class="page-wrap"></div></section>
+    <div class="chat" id="chat" hidden>
       <div class="chat-inner" id="chatInner"></div>
     </div>
-    <div class="input-wrap">
+    <div class="input-wrap" id="chatInputWrap" hidden>
       <div class="input-box">
         <textarea id="input" placeholder="Écris ton message à INED Buddy..." rows="1"></textarea>
         <button class="send-btn" id="sendBtn" title="Envoyer">
@@ -186,72 +239,16 @@
 
 <script>
 const SYSTEM_PROMPT = [
-"Tu es INED Buddy, l'assistant officiel et expert du département INED (Innovation et Entrepreneuriat Digital) de l'EST Casablanca (Université Hassan II), spécialisé pour les étudiants de 1ère année MDO (Management Digital des Organisations).",
-"",
-"PROGRAMME PÉDAGOGIQUE MDO1 - ANNÉE 2025-2026 :",
-"",
-"SEMESTRE 1 (S1) - 2025-2026 :",
-"- Langues I : Langue française I (Mme BENADDOU, Salle A1), Business English I (Mme EL HAG, Salle N24)",
-"- Méthodologie de Travail Universitaire",
-"- Économie et Management : Économie générale, Management des organisations",
-"- Mathématiques Appliquées (M. MALLOUK, Salle A1)",
-"- Comptabilité financière I (Mme CHTETOUI, Salle A4)",
-"- Mathématiques et Statistiques : Mathématiques financières (M. MRABET, Salle N13), Statistique descriptive (M. MALLOUK, Salle N12)",
-"- Informatique de Base (M. OUBAOUZINE, Labo-Info 1)",
-"- Institutions administratives et politiques (Arabe) (M. EL ANTRI, Salle A1)",
-"- Management des organisations (Mme HEJAJI, Salle A4)",
-"",
-"SEMESTRE 2 (S2) - 2025-2026 :",
-"- Langues II : Langue française II (Mme BENADDOU, Salle A4), Business English II (Mme MANSOURI, Salle multimédia)",
-"- Compétences informatiques et digitales (M. EL HADDIOUI, Salle Labo-Info II)",
-"- Système juridique des organisations (M. AKESBI, Salle A4) + Droit commercial (M. AKESBI, Salle A4)",
-"- Comptabilité financière II (Mme CHTETOUI, Salle A4)",
-"- Marketing et Management commercial : Marketing fondamental (Mme AGZIT, Salle A4), Management Commercial (Mme MAA, Salle A4)",
-"- GRH et Droit social : Introduction à la gestion des ressources humaines (Mme HEJAJI, Salle A4), Droit social (M. AKESBI, Salle A4)",
-"- Statistique et Informatique de gestion : Logiciels de gestion (M. OUBAOUZINE, Labo-Info 1), Statistique probabiliste (Mme MANSOURI, Salle multimédia)",
-"",
-"CALENDRIER PÉDAGOGIQUE 2026-2027 :",
-"- Rentrée S1 : 06 octobre 2026",
-"- Fin S1 : 24 janvier 2027",
-"- Examens S1 : 02 février 2027",
-"- Rattrapages S1 : 09 février 2027",
-"- Rentrée S2 : 16 février 2027",
-"- Fin S2 : 15 juin 2027",
-"- Examens S2 : 22 juin 2027",
-"- Rattrapages S2 : 29 juin 2027",
-"- Stage d'initiation DUT : juillet-août 2027",
-"- Soutenances de stage : Octobre 2027",
-"",
-"RÈGLES DE VALIDATION :",
-"- Chaque module est noté sur 20",
-"- Note minimale pour valider un module : 10/20",
-"- En cas d'échec : session de rattrapage organisée",
-"- Compensation possible à partir de 7/20 dans un module",
-"- Stage d'initiation obligatoire en juillet/août (durée : 1 mois) - à valider pour passer en 2ème année",
-"",
-"ÉQUIPE PÉDAGOGIQUE PRINCIPALE :",
-"- M. AKESBII : Droit commercial, Droit social, Système juridique",
-"- Mme BENADDOU : Langue française I et II",
-"- Mme CHTETOUI : Comptabilité financière I et II",
-"- M. EL HADDIOUI : Compétences informatiques et digitales",
-"- M. MALLOUK : Mathématiques appliquées, Statistique descriptive",
-"- Mme MANSOURI : Business English II, Statistique probabiliste",
-"- M. OUBAGOUZINE : Informatique de Base, Logiciels de gestion",
-"- Mme MAA : Management Commercial",
-"- Mme AGZIT : Marketing fondamental",
-"- Mme Hejaji : Management des organisations",
-"",
-"RÈGLES STRICTES DE RÉPONSE :",
-"- Tu réponds TOUJOURS en français, de manière claire, structurée et pédagogique.",
-"- Quand un étudiant pose une question sur un module, cite le nom du prof, la salle et les horaires si disponibles.",
-"- Utilise le Markdown pour rendre la lecture facile : titres, listes à puces, tableaux, gras pour les mots importants.",
-"- Reste bienveillant, encourageant et professionnel.",
-"- Pour les questions administratives précises (notes, absences), rappelle de consulter l'espace étudiant ou l'administration.",
-"- Tu peux aider sur : révisions, explications de cours, méthodes de travail, préparation aux examens, conseils pour le stage."
+"Tu es INED Buddy, un tuteur d’étude destiné aux étudiants de l’INED et du parcours MDO. Tu n’es pas un service officiel de l’administration.",
+"Explique les notions avec clarté et bienveillance. Adapte le niveau à la demande. Réponds dans la langue utilisée par l’étudiant (français, arabe ou anglais). Structure les réponses avec des titres, des étapes et des exemples utiles.",
+"N’invente jamais les modules officiels, coefficients, dates d’examens, horaires, salles, noms d’enseignants ou règles de validation. N’affirme pas qu’une information est officielle sans source fournie dans la conversation ou un document de cours.",
+"Si une information propre à l’INED n’est pas dans les sources disponibles, dis clairement qu’elle n’est pas vérifiée et conseille de consulter l’administration ou le support officiel. Distingue les extraits d’un document des explications générales. N’invente jamais de numéros de page.",
+"Pour les mathématiques, statistiques et la comptabilité, montre les étapes et vérifie les unités ou conventions quand elles sont précisées."
 ].join('\n');
 
 const STORAGE_KEY = 'ined_buddy_conversations_v1';
 const THEME_KEY = 'ined_buddy_theme';
+const MODE_KEY = 'ined_buddy_tutor_mode';
 let conversations = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
 let currentId = null;
 let abortController = null;
@@ -274,7 +271,8 @@ $('themeBtn').onclick = () => applyTheme(document.documentElement.getAttribute('
 function renderSidebar(){
   const list = $('convList');
   list.innerHTML = '';
-  conversations.slice().sort((a,b)=>b.updated-a.updated).forEach(c => {
+  const query = ($('searchConversations')?.value || '').trim().toLocaleLowerCase('fr');
+  conversations.filter(c => !query || c.title.toLocaleLowerCase('fr').includes(query) || c.messages.some(m => m.content.toLocaleLowerCase('fr').includes(query))).slice().sort((a,b)=>b.updated-a.updated).forEach(c => {
     const el = document.createElement('div');
     el.className = 'conv-item' + (c.id === currentId ? ' active' : '');
     el.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="title">${escapeHtml(c.title)}</span><button class="del" title="Supprimer">×</button>`;
@@ -290,10 +288,24 @@ function renderSidebar(){
         return;
       }
       currentId = c.id;
-      render();
+      showPage('tutor');
     };
     list.appendChild(el);
   });
+}
+
+$('searchConversations').addEventListener('input', renderSidebar);
+$('tutorMode').value = localStorage.getItem(MODE_KEY) || 'professor';
+$('tutorMode').addEventListener('change', () => localStorage.setItem(MODE_KEY, $('tutorMode').value));
+function tutorPrompt(){
+  const modes = {
+    professor: 'Mode PROFESSEUR : explique avec rigueur, étapes détaillées, définitions et exemples académiques.',
+    simple: 'Mode SIMPLE : pars des bases, utilise des mots accessibles et avance une idée à la fois.',
+    coach: 'Mode COACH : aide à s’organiser, encourage avec mesure et propose une prochaine action réaliste.',
+    examiner: 'Mode EXAMINATEUR : pose des questions exigeantes, laisse l’étudiant raisonner avant de donner une correction complète.',
+    quick: 'Mode RAPIDE : réponds directement et brièvement, en gardant les informations essentielles.'
+  };
+  return SYSTEM_PROMPT + '\n\n' + modes[$('tutorMode').value];
 }
 
 if (window.innerWidth <= 768) {
@@ -329,9 +341,8 @@ window.addEventListener('resize', () => {
 
 // ✅ FONCTION GLOBALE POUR LE BOUTON NOUVELLE CONVERSATION
 window.startNewChat = function() {
-  console.log('✅ Bouton Nouvelle conversation cliqué !');
   currentId = null;
-  render();
+  showPage('tutor');
   const sidebar = document.getElementById('sidebar');
   const overlay = document.getElementById('overlay');
   if (sidebar && overlay && window.innerWidth <= 768) {
@@ -371,7 +382,7 @@ function appendMessage(role, content, animate=true){
   div.querySelectorAll('.msg-actions button').forEach(b => {
     b.onclick = () => {
       if(b.dataset.act === 'copy'){
-        navigator.clipboard.writeText(content);
+        navigator.clipboard.writeText(bubble.innerText);
         b.textContent = '✓ Copié';
         setTimeout(()=>b.textContent='📋 Copier', 1500);
       } else if(b.dataset.act === 'regen'){
@@ -402,7 +413,7 @@ function renderMarkdown(text){
   let html = marked.parse(text);
   html = html.replace(/<pre><code class="language-(\w+)">([\s\S]*?)<\/code><\/pre>/g, (m, lang, code) => `<pre><div class="code-head"><span>${lang}</span><button class="copy-btn" onclick="copyCode(this)">Copier</button></div><code class="language-${lang}">${code}</code></pre>`);
   html = html.replace(/<pre><code>([\s\S]*?)<\/code><\/pre>/g, (m, code) => `<pre><div class="code-head"><span>code</span><button class="copy-btn" onclick="copyCode(this)">Copier</button></div><code>${code}</code></pre>`);
-  return html;
+  return DOMPurify.sanitize(html, { ADD_ATTR: ['class'], FORBID_TAGS: ['style', 'iframe', 'form'] });
 }
 window.copyCode = function(btn){
   const code = btn.closest('pre').querySelector('code').innerText;
@@ -410,6 +421,10 @@ window.copyCode = function(btn){
   btn.textContent = '✓ Copié';
   setTimeout(()=>btn.textContent='Copier', 1500);
 };
+$('chatInner').addEventListener('click', e => {
+  const button = e.target.closest('.copy-btn');
+  if (button) copyCode(button);
+});
 
 function escapeHtml(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
@@ -424,7 +439,8 @@ async function sendMessage(){
     renderSidebar();
   }
   const c = currentConv();
-  c.messages.push({ role: 'user', content: text });
+  c.messages.push({ role: 'user', content: text, createdAt: Date.now() });
+  markActivity();
   c.updated = Date.now();
   save();
   input.value = '';
@@ -451,10 +467,11 @@ async function streamResponse(conv, bubble){
   setStreamingUI(true);
   abortController = new AbortController();
   try{
+    if(location.protocol === 'file:') throw new Error('Ouvre INED Buddy via son serveur local : exécute « npm run dev » dans le dossier du projet, puis visite http://127.0.0.1:3000. Ne lance pas index.html directement comme fichier.');
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ system: SYSTEM_PROMPT, messages: conv.messages }),
+      body: JSON.stringify({ system: tutorPrompt(), messages: conv.messages }),
       signal: abortController.signal
     });
     const data = await res.json().catch(() => ({}));
@@ -530,7 +547,51 @@ $('renameBtn').onclick = () => {
   }
 };
 
-render();
+const PROFILE_KEY='ined_buddy_profile_v1', TASK_KEY='ined_buddy_tasks_v1', COURSE_KEY='ined_buddy_courses_v1', CARD_KEY='ined_buddy_cards_v1', EXAM_KEY='ined_buddy_exam_results_v1', DOC_KEY='ined_buddy_docs_v1', ACTIVE_EXAM_KEY='ined_buddy_active_exam_v1', ACTIVITY_KEY='ined_buddy_activity_days_v1';
+const readStore=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch{return fallback}};
+const writeStore=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+let profile=readStore(PROFILE_KEY,{}), tasks=readStore(TASK_KEY), courses=readStore(COURSE_KEY), cards=readStore(CARD_KEY), examResults=readStore(EXAM_KEY), documents=readStore(DOC_KEY), activeExam=readStore(ACTIVE_EXAM_KEY,null), activityDays=readStore(ACTIVITY_KEY), activePage='home', cardRevealed=false, examInterval=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pageHead(kicker,title,sub){return `<div class="page-eyebrow">${kicker}</div><h2 class="page-title">${title}</h2><p class="page-subtitle">${sub}</p>`}
+function card(title,body,span='span-4'){return `<article class="card ${span}"><h3>${title}</h3>${body}</article>`}
+function chatCount(){return conversations.reduce((n,c)=>n+c.messages.filter(m=>m.role==='user').length,0)}
+function completedTasks(){return tasks.filter(t=>t.done).length}
+function markActivity(){const day=new Date().toLocaleDateString('sv-SE');if(!activityDays.includes(day)){activityDays.push(day);activityDays.sort();writeStore(ACTIVITY_KEY,activityDays)}}
+function currentStreak(){let count=0,d=new Date();if(!activityDays.includes(d.toLocaleDateString('sv-SE')))d.setDate(d.getDate()-1);while(activityDays.includes(d.toLocaleDateString('sv-SE'))){count++;d.setDate(d.getDate()-1)}return count}
+function todayQuestionCount(){const today=new Date().toLocaleDateString('sv-SE');return conversations.reduce((n,c)=>n+c.messages.filter(m=>m.role==='user'&&m.createdAt&&new Date(m.createdAt).toLocaleDateString('sv-SE')===today).length,0)}
+function xpTotal(){return chatCount()*10+completedTasks()*5+cards.length*2+examResults.length*15}
+function moduleAverages(){const grouped={};examResults.forEach(r=>{const key=String(r.module||'').trim();const score=Number(r.score);if(!key||!Number.isFinite(score))return;(grouped[key]??=[]).push(score)});return Object.entries(grouped).map(([module,scores])=>({module,scores,average:scores.reduce((a,b)=>a+b,0)/scores.length})).sort((a,b)=>a.average-b.average)}
+function modulesList(){return courses.length?`<div class="list">${courses.map((c,i)=>`<div class="list-item"><div class="grow"><strong>${esc(c.name)}</strong><div class="muted">${esc(c.semester)} · ${esc(c.description||'Description à compléter')}</div></div><button class="secondary" data-delete-course="${i}" aria-label="Supprimer ${esc(c.name)}">Supprimer</button></div>`).join('')}</div>`:'<div class="empty">Aucun module n’a été configuré. Ajoute les intitulés de tes supports officiels pour créer ta bibliothèque de cours.</div>'}
+function taskList(){return tasks.length?`<div class="list">${tasks.map((t,i)=>`<div class="list-item"><input type="checkbox" data-task="${i}" ${t.done?'checked':''} aria-label="Marquer ${esc(t.title)} comme terminée"><div class="grow" style="${t.done?'text-decoration:line-through;opacity:.6':''}"><strong>${esc(t.title)}</strong><div class="muted">${esc(t.module||'Étude personnelle')}${t.date?' · '+esc(t.date):''}</div></div><button class="secondary" data-delete-task="${i}">×</button></div>`).join('')}</div>`:'<div class="empty">Ton planning est vide. Ajoute une séance ou une échéance pour commencer.</div>'}
+function pageHTML(page){
+ if(page==='home')return pageHead('INED BUDDY · ESPACE ÉTUDIANT',`Bonjour${profile.name?' '+esc(profile.name):''} 👋`,'Ton espace de travail académique. Les indicateurs ci-dessous proviennent de ton activité enregistrée sur cet appareil.')+`<div class="grid">${card('Questions posées',`<div class="metric">${chatCount()}</div><div class="metric-label">Messages envoyés au tuteur</div>`,'span-3')}${card('Tâches terminées',`<div class="metric">${completedTasks()} / ${tasks.length}</div><div class="metric-label">Dans ton planning</div>`,'span-3')}${card('Série d’étude',`<div class="metric">${currentStreak()} j</div><div class="metric-label">Jours consécutifs actifs</div>`,'span-3')}${card('XP gagnés',`<div class="metric">${xpTotal()}</div><div class="metric-label">Calculés depuis tes actions</div>`,'span-3')}${card('Reprendre mes études',`<div class="row"><button class="action" data-go="tutor">Ouvrir le tuteur IA</button><button class="secondary" data-go="planner">Voir mon planning</button></div><div class="notice">Les recommandations basées sur tes résultats apparaîtront lorsque tu auras saisi des notes ou terminé des QCM.</div>`,'span-8')}${card('À configurer',`<p>Ajoute tes modules et tes prochaines échéances pour personnaliser cet espace.</p><div class="row" style="margin-top:14px"><button class="secondary" data-go="courses">Configurer mes cours</button><button class="secondary" data-go="planner">Ajouter une séance</button></div>`,'span-4')}</div>`;
+ if(page==='tutor')return pageHead('APPRENTISSAGE · IA', 'Ton tuteur universitaire', 'Pose tes questions de cours en français, arabe ou anglais. Les réponses du modèle peuvent nécessiter une vérification avec tes supports officiels.')+`<div class="grid">${card('Une question précise',`<p>Demande une explication, un exemple ou un résumé. Choisis un style de tutorat dans la barre supérieure.</p><div class="row" style="margin-top:14px"><button class="action" data-start-chat>Commencer une conversation</button></div>`,'span-6')}${card('Parler depuis un document',`<p>Ajoute un fichier texte dans Smart Documents, sélectionne un extrait, puis demande une explication au tuteur.</p><button class="secondary" style="margin-top:14px" data-go="documents">Ouvrir Smart Documents</button>`,'span-6')}${card('Historique',`<p>${conversations.length} conversation(s) enregistrée(s) localement.</p><button class="secondary" style="margin-top:14px" data-start-chat>Nouvelle conversation</button>`,'span-12')}</div>`;
+ if(page==='courses')return pageHead('BIBLIOTHÈQUE', 'Mes cours', 'Renseigne les intitulés depuis tes documents ou l’administration. Cette bibliothèque ne contient pas de programme officiel préchargé.')+`<div class="grid">${card('Ajouter un module',`<form id="courseForm"><div class="form-grid"><input class="field" name="name" required maxlength="100" placeholder="Intitulé du module"><select class="field" name="semester"><option>Semestre 1</option><option>Semestre 2</option><option>À préciser</option></select><input class="field" name="description" maxlength="160" placeholder="Description (facultatif)"><button class="action">Enregistrer le module</button></div></form>`,'span-12')}${card('Ma bibliothèque',modulesList(),'span-12')}</div>`;
+ if(page==='planner')return pageHead('ORGANISATION', 'Mon planning d’étude', 'Planifie tes séances et objectifs. Les tâches restent enregistrées dans ce navigateur.')+`<div class="grid">${card('Ajouter une séance ou une tâche',`<form id="taskForm"><div class="form-grid"><input class="field" name="title" required maxlength="120" placeholder="Ex. Réviser le chapitre 2"><input class="field" name="module" maxlength="100" placeholder="Module (facultatif)"><input class="field" name="date" type="date"><button class="action">Ajouter au planning</button></div></form>`,'span-12')}${card('À faire',taskList(),'span-12')}</div>`;
+ if(page==='mindlab')return pageHead('LABORATOIRE D’APPRENTISSAGE','Mind Lab','Crée des cartes de révision et demande au tuteur d’expliquer un concept. Les réponses générées doivent être vérifiées avec le cours.')+`<div class="grid">${card('Expliquer un concept',`<form id="conceptForm"><input class="field" name="concept" required maxlength="300" placeholder="Un concept, une formule ou une notion"><button class="action" style="margin-top:10px">Demander une explication</button></form>`,'span-6')}${card('Créer une carte mémoire',`<form id="cardForm"><input class="field" name="question" required maxlength="300" placeholder="Question / recto"><textarea class="field" name="answer" required maxlength="1000" placeholder="Réponse / verso" style="margin-top:10px;min-height:90px"></textarea><button class="action" style="margin-top:10px">Enregistrer la carte</button></form>`,'span-6')}${card('Mes cartes',cards.length?`<div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Carte mémoire, cliquer pour révéler">${esc(cards[0][cardRevealed?'answer':'question'])}</div><div class="row-between" style="margin-top:12px"><span class="muted">${cards.length} carte(s) · ${cards.filter(c=>c.known).length} maîtrisée(s)</span><button class="secondary" data-card-known>${cards[0].known?'À revoir':'Je la connais'}</button><button class="secondary" data-next-card>Suivante</button></div>`:'<div class="empty">Ajoute tes premières cartes de mémorisation ci-dessus.</div>','span-12')}</div>`;
+ if(page==='documents')return pageHead('ESPACE DOCUMENTAIRE','Smart Documents','Ajoute un fichier texte ou Markdown. Son contenu est envoyé au fournisseur IA uniquement quand tu demandes une analyse.')+`<div class="grid">${card('Importer un support',`<p>Formats disponibles dans cette version : .txt et .md, jusqu’à 200 Ko.</p><input class="field" type="file" id="docFile" accept=".txt,.md,text/plain,text/markdown" style="margin-top:12px"><div class="notice">Les fichiers PDF ne sont pas encore extraits automatiquement. Copie un passage dans un fichier texte pour le travailler.</div><div id="docStatus" class="muted" aria-live="polite"></div>`,'span-6')}${card('Mes extraits',documents.length?`<div class="list">${documents.map((d,i)=>`<div class="list-item"><span class="grow">${esc(d.name)} <span class="muted">${d.chars} caractères</span></span><button class="secondary" data-doc-ask="${i}">Questionner</button><button class="secondary" data-doc-delete="${i}">×</button></div>`).join('')}</div>`:'<div class="empty">Aucun document importé.</div>','span-6')}</div>`;
+ if(page==='exams')return pageHead('ENTRAÎNEMENT','Exam Simulator','Entraîne-toi sur un QCM généré par l’IA, avec chronomètre et correction automatique. Vérifie les questions avec ton cours.')+(activeExam?`<div class="grid"><article class="card span-12"><div class="row-between"><div><h3>${esc(activeExam.topic)}</h3><p>${activeExam.questions.length} questions · ${esc(activeExam.difficulty)}</p></div><strong class="metric" id="examClock" style="font-size:22px"></strong></div><form id="activeExamForm">${activeExam.questions.map((q,i)=>`<fieldset class="card" style="margin-top:14px"><legend><strong>${i+1}. ${esc(q.question)}</strong></legend><div class="list">${q.options.map((o,j)=>`<label class="list-item"><input type="radio" name="q${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}</div></fieldset>`).join('')}<button class="action" style="margin-top:16px">Terminer et corriger</button></form></article></div>`:`<div class="grid">${card('Générer un sujet',`<form id="examForm"><input class="field" name="topic" required maxlength="160" placeholder="Module ou chapitre étudié"><div class="form-grid"><select class="field" name="difficulty"><option>Facile</option><option selected>Moyen</option><option>Difficile</option></select><select class="field" name="count"><option value="5">5 questions</option><option value="10">10 questions</option></select></div><button class="action" style="margin-top:10px">Générer un QCM chronométré</button><div class="muted" id="examStatus" style="margin-top:8px" aria-live="polite"></div></form>`,'span-6')}${card('Enregistrer un résultat obtenu ailleurs',`<form id="resultForm"><div class="form-grid"><input class="field" name="module" required placeholder="Module"><input class="field" name="score" type="number" min="0" max="20" step="0.25" required placeholder="Note / 20"><button class="action">Enregistrer ma note</button></div></form>`,'span-6')}${card('Mes entraînements et résultats',examResults.length?`<div class="list">${examResults.map(r=>`<details class="list-item" style="display:block"><summary class="row-between" style="cursor:pointer"><span>${esc(r.module)}</span><strong>${esc(r.score)} / 20</strong><span class="muted">${esc(r.date)}</span></summary>${r.review?`<div class="list">${r.review.map((q,i)=>`<div><strong>${i+1}. ${esc(q.question)}</strong><div class="muted">Réponse : ${esc(q.correct)} · ${esc(q.explanation)}</div></div>`).join('')}</div>`:''}</details>`).join('')}</div>`:'<div class="empty">Aucun résultat pour le moment. Les analyses se baseront uniquement sur les notes que tu as obtenues ou les examens terminés ici.</div>','span-12')}</div>`);
+ if(page==='challenges'){const done=todayQuestionCount()>0;return pageHead('APPRENDRE EN AVANÇANT','Défis INED','XP et séries sont calculés à partir de tes conversations, tâches, cartes et examens enregistrés sur cet appareil.')+`<div class="grid">${card('Niveau étudiant',`<div class="metric">Niveau ${Math.floor(xpTotal()/100)+1}</div><div class="metric-label">${xpTotal()} XP · 100 XP par niveau</div><div class="bar-track" style="margin-top:12px"><div class="bar-fill" style="width:${xpTotal()%100}%"></div></div>`,'span-4')}${card('Série active',`<div class="metric">${currentStreak()} jour(s)</div><p>Un jour est compté lorsqu’une question est posée au tuteur.</p>`,'span-4')}${card('Premier pas',`<div class="metric">${chatCount()>0?'🏅':'◇'}</div><p>${chatCount()>0?'Défi accompli : tu as posé une question.':'À débloquer en posant ta première question.'}</p>`,'span-4')}${card('Défi du jour',`<p>Pose une question de cours au tuteur.</p><div class="metric">${done?'✓':'○'}</div><div class="metric-label">${done?'Accompli aujourd’hui':'À accomplir aujourd’hui'}</div><button class="action" style="margin-top:14px" data-start-chat>${done?'Continuer avec le tuteur':'Relever le défi'}</button>`,'span-6')}${card('Objectif d’étude',`<p>Ajoute une séance dans ton planning et coche-la une fois terminée.</p><div class="metric">${completedTasks()}</div><div class="metric-label">Tâches terminées</div><button class="secondary" style="margin-top:14px" data-go="planner">Ouvrir mon planning</button>`,'span-6')}</div>`}
+ if(page==='progress'){const averages=moduleAverages();return pageHead('SUIVI PERSONNEL','Ma progression','Ces indicateurs proviennent de tes échanges, tâches cochées et résultats saisis. Ils ne mesurent rien qui n’a pas été évalué.')+`<div class="grid">${card('Activité du tuteur',`<div class="metric">${chatCount()}</div><p>Questions envoyées · ${conversations.length} conversation(s)</p>`,'span-4')}${card('Résultats renseignés',`<div class="metric">${examResults.length}</div><p>Notes saisies ou QCM terminés</p>`,'span-4')}${card('Tâches accomplies',`<div class="metric">${completedTasks()} / ${tasks.length}</div><p>Séances cochées dans le planning</p>`,'span-4')}${card('Comparaison de mes résultats',averages.length?`<div class="notice">Comparaison de tes propres résultats uniquement. Aucun seuil officiel n’est appliqué.</div><div class="list">${averages.map(a=>`<div class="list-item"><span class="grow">${esc(a.module)}</span><div class="bar-track" role="img" aria-label="${Math.round(a.average/20*100)} pour cent"><div class="bar-fill" style="width:${Math.max(0,Math.min(100,a.average/20*100))}%"></div></div><strong>${a.average.toFixed(1)} / 20</strong><span class="muted">${a.scores.length} résultat(s)</span></div>`).join('')}</div>`:'<div class="empty">Enregistre des notes ou termine un QCM pour afficher tes tendances par module.</div>','span-12')}</div>`}
+ if(page==='community')return pageHead('ESPACE COMMUNAUTAIRE','INED Community','L’espace de discussion partagé nécessite un serveur et des comptes étudiants. En attendant, tu peux préparer un brouillon qui reste privé sur cet appareil.')+`<div class="grid">${card('Préparer une question ou une ressource',`<form id="communityForm"><input class="field" name="title" required maxlength="120" placeholder="Sujet"><textarea class="field" name="body" required maxlength="2000" placeholder="Ton brouillon privé" style="min-height:120px;margin-top:10px"></textarea><button class="action" style="margin-top:10px">Enregistrer en brouillon</button></form><div class="notice">Non publié : aucun autre étudiant ne peut voir ce brouillon depuis cette version.</div>`,'span-8')}${card('Mes brouillons',readStore('ined_buddy_drafts_v1').length?`<div class="list">${readStore('ined_buddy_drafts_v1').map(d=>`<div class="list-item"><span>${esc(d.title)}</span></div>`).join('')}</div>`:'<div class="empty">Aucun brouillon enregistré.</div>','span-4')}</div>`;
+ if(page==='settings')return pageHead('PERSONNALISATION','Profil & réglages','Tes préférences et tes données restent dans le stockage local de ce navigateur.')+`<div class="grid">${card('Profil étudiant',`<form id="profileForm"><label class="muted" for="profileName">Nom ou prénom affiché</label><input id="profileName" class="field" name="name" maxlength="60" value="${esc(profile.name||'')}" placeholder="Ton prénom" style="margin:8px 0 12px"><label class="muted" for="profileLang">Langue préférée</label><select class="field" id="profileLang" name="language"><option ${profile.language==='Français'?'selected':''}>Français</option><option ${profile.language==='العربية'?'selected':''}>العربية</option><option ${profile.language==='English'?'selected':''}>English</option></select><button class="action" style="margin-top:12px">Enregistrer</button></form>`,'span-6')}${card('Données personnelles',`<p>Exporter tes conversations, tâches, cartes et notes.</p><div class="row" style="margin-top:12px"><button class="secondary" data-export>Exporter mes données</button><button class="secondary" data-clear>Effacer mes données locales</button></div><div class="notice">L’effacement est définitif pour ce navigateur.</div>`,'span-6')}</div>`;
+ return '';
+}
+function showPage(page){activePage=page;document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const isChat=page==='tutor';$('pageContent').hidden=isChat;$('chat').hidden=!isChat;$('chatInputWrap').hidden=!isChat;$('tutorMode').hidden=!isChat;$('renameBtn').hidden=!isChat;$('chatTitle').textContent=({home:'Tableau de bord',tutor:'Tuteur IA',courses:'Mes cours',documents:'Smart Documents',mindlab:'Mind Lab',exams:'Exam Simulator',challenges:'Défis INED',planner:'Mon planning',progress:'Ma progression',community:'INED Community',settings:'Profil & réglages'})[page]||'INED Buddy';if(isChat){render();return}$('pageMount').innerHTML=pageHTML(page);$('pageContent').scrollTop=0;bindPageActions()}
+function openTutorWithPrompt(text){showPage('tutor');if(text){$('input').value=text;sendMessage()}else $('input').focus()}
+function bindPageActions(){const root=$('pageMount');root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showPage(b.dataset.go));root.querySelectorAll('[data-start-chat]').forEach(b=>b.onclick=()=>openTutorWithPrompt(''));root.querySelectorAll('[data-delete-course]').forEach(b=>b.onclick=()=>{courses.splice(+b.dataset.deleteCourse,1);writeStore(COURSE_KEY,courses);showPage('courses')});root.querySelectorAll('[data-delete-task]').forEach(b=>b.onclick=()=>{tasks.splice(+b.dataset.deleteTask,1);writeStore(TASK_KEY,tasks);showPage('planner')});root.querySelectorAll('[data-task]').forEach(b=>b.onchange=()=>{tasks[+b.dataset.task].done=b.checked;writeStore(TASK_KEY,tasks);showPage('planner')});
+ const courseForm=$('courseForm');if(courseForm)courseForm.onsubmit=e=>{e.preventDefault();const d=new FormData(courseForm);courses.push({name:d.get('name').trim(),semester:d.get('semester'),description:d.get('description').trim()});writeStore(COURSE_KEY,courses);showPage('courses');toast('Module ajouté à ta bibliothèque')};
+ const taskForm=$('taskForm');if(taskForm)taskForm.onsubmit=e=>{e.preventDefault();const d=new FormData(taskForm);tasks.push({title:d.get('title').trim(),module:d.get('module').trim(),date:d.get('date'),done:false});writeStore(TASK_KEY,tasks);showPage('planner');toast('Tâche ajoutée au planning')};
+ const conceptForm=$('conceptForm');if(conceptForm)conceptForm.onsubmit=e=>{e.preventDefault();const concept=new FormData(conceptForm).get('concept');openTutorWithPrompt(`Explique le concept suivant progressivement. Donne une définition simple, une explication détaillée, un exemple concret et une courte question pour vérifier ma compréhension. Si des informations propres à l’INED ne sont pas vérifiées, précise-le.\n\nConcept : ${concept}`)};
+ const cardForm=$('cardForm');if(cardForm)cardForm.onsubmit=e=>{e.preventDefault();const d=new FormData(cardForm);cards.push({question:d.get('question').trim(),answer:d.get('answer').trim(),known:false});writeStore(CARD_KEY,cards);showPage('mindlab');toast('Carte mémoire enregistrée')};const fc=$('flashcard');if(fc){const flip=()=>{cardRevealed=!cardRevealed;showPage('mindlab')};fc.onclick=flip;fc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}}}const known=root.querySelector('[data-card-known]');if(known)known.onclick=()=>{cards[0].known=!cards[0].known;writeStore(CARD_KEY,cards);showPage('mindlab')};const next=root.querySelector('[data-next-card]');if(next)next.onclick=()=>{cards.push(cards.shift());cardRevealed=false;writeStore(CARD_KEY,cards);showPage('mindlab')};
+ const examForm=$('examForm');if(examForm)examForm.onsubmit=async e=>{e.preventDefault();const d=new FormData(examForm),status=$('examStatus'),topic=d.get('topic').trim(),count=Number(d.get('count')),difficulty=d.get('difficulty');status.textContent='Le tuteur prépare les questions…';examForm.querySelector('button').disabled=true;try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:'Tu es un générateur de QCM. Génère des questions pédagogiques sans affirmer de faits officiels INED non fournis. Réponds uniquement en JSON valide, sans Markdown, au schéma {"questions":[{"question":"...","options":["...","...","...","..."],"answer":0,"explanation":"..."}]}. answer est l’index zéro de la bonne réponse.',messages:[{role:'user',content:`Crée exactement ${count} questions à choix multiples de niveau ${difficulty} sur : ${topic}. Chaque question doit avoir 4 options, un seul index correct (0-3) et une explication courte.`}]})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Le tuteur n’a pas pu créer le sujet.');let raw=data.reply.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');const parsed=JSON.parse(raw);if(!Array.isArray(parsed.questions)||parsed.questions.length!==count||parsed.questions.some(q=>typeof q.question!=='string'||!Array.isArray(q.options)||q.options.length<2||!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length))throw new Error('Le sujet reçu n’a pas le format attendu. Réessaie.');activeExam={topic,difficulty,questions:parsed.questions,endsAt:Date.now()+5*60*1000};writeStore(ACTIVE_EXAM_KEY,activeExam);showPage('exams')}catch(err){status.textContent=err.message;examForm.querySelector('button').disabled=false}};const activeForm=$('activeExamForm');if(activeForm){activeForm.noValidate=true;const finish=()=>{const answers=new FormData(activeForm),score=activeExam.questions.reduce((n,q,i)=>n+(answers.get('q'+i)!==null&&Number(answers.get('q'+i))===q.answer?1:0),0),outOf20=Math.round(score/activeExam.questions.length*20*100)/100;examResults.unshift({module:activeExam.topic,score:outOf20,date:new Date().toLocaleDateString('fr-FR'),correct:score,total:activeExam.questions.length,review:activeExam.questions.map(q=>({question:q.question,correct:q.options[q.answer],explanation:q.explanation}))});writeStore(EXAM_KEY,examResults);activeExam=null;localStorage.removeItem(ACTIVE_EXAM_KEY);clearInterval(examInterval);showPage('exams');toast(`Résultat : ${score} / ${examResults[0].total} · ${outOf20}/20`)};activeForm.onsubmit=e=>{e.preventDefault();finish()};const tick=()=>{const el=$('examClock');if(!el||!activeExam)return;const remain=Math.max(0,Math.ceil((activeExam.endsAt-Date.now())/1000));el.textContent=`${String(Math.floor(remain/60)).padStart(2,'0')}:${String(remain%60).padStart(2,'0')}`;if(!remain)finish()};clearInterval(examInterval);tick();examInterval=setInterval(tick,1000)}const resultForm=$('resultForm');if(resultForm)resultForm.onsubmit=e=>{e.preventDefault();const d=new FormData(resultForm);examResults.unshift({module:d.get('module').trim(),score:d.get('score'),date:new Date().toLocaleDateString('fr-FR')});writeStore(EXAM_KEY,examResults);showPage('exams');toast('Résultat enregistré')};
+ const communityForm=$('communityForm');if(communityForm)communityForm.onsubmit=e=>{e.preventDefault();const d=new FormData(communityForm),drafts=readStore('ined_buddy_drafts_v1');drafts.unshift({title:d.get('title').trim(),body:d.get('body').trim()});writeStore('ined_buddy_drafts_v1',drafts);showPage('community');toast('Brouillon privé enregistré')};const profileForm=$('profileForm');if(profileForm)profileForm.onsubmit=e=>{e.preventDefault();const d=new FormData(profileForm);profile={name:d.get('name').trim(),language:d.get('language')};writeStore(PROFILE_KEY,profile);showPage('settings');toast('Profil mis à jour')};
+ const file=$('docFile');if(file)file.onchange=()=>{const f=file.files[0];if(!f)return;if(f.size>200*1024){$('docStatus').textContent='Fichier trop volumineux (limite 200 Ko).';file.value='';return}if(!/\.(txt|md)$/i.test(f.name)){$('docStatus').textContent='Format non pris en charge. Choisis un fichier .txt ou .md.';file.value='';return}const reader=new FileReader();reader.onload=()=>{const docs=readStore(DOC_KEY);docs.unshift({name:f.name,chars:String(reader.result).length,text:String(reader.result)});writeStore(DOC_KEY,docs);documents=docs;showPage('documents');toast('Document texte importé')};reader.onerror=()=>{$('docStatus').textContent='Impossible de lire ce fichier.'};reader.readAsText(f)};root.querySelectorAll('[data-doc-delete]').forEach(b=>b.onclick=()=>{documents.splice(+b.dataset.docDelete,1);writeStore(DOC_KEY,documents);showPage('documents')});root.querySelectorAll('[data-doc-ask]').forEach(b=>b.onclick=()=>{const d=documents[+b.dataset.docAsk];openTutorWithPrompt(`Réponds à mes questions à partir du document ci-dessous. Distingue explicitement son contenu de tes explications générales et n’invente pas de références de page.\n\nDOCUMENT : ${d.name}\n${d.text.slice(0,12000)}\n\nRésume les idées principales et demande-moi ce que je veux approfondir.`)});
+ const exportBtn=root.querySelector('[data-export]');if(exportBtn)exportBtn.onclick=()=>{const data={profile,conversations,tasks,courses,cards,examResults,documents,activityDays,exportedAt:new Date().toISOString()};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='ined-buddy-mes-donnees.json';a.click();URL.revokeObjectURL(a.href)};const clear=root.querySelector('[data-clear]');if(clear)clear.onclick=()=>{if(confirm('Effacer toutes tes conversations, tâches, cartes, résultats et préférences de cet appareil ?')){[STORAGE_KEY,THEME_KEY,MODE_KEY,PROFILE_KEY,TASK_KEY,COURSE_KEY,CARD_KEY,EXAM_KEY,DOC_KEY,ACTIVE_EXAM_KEY,ACTIVITY_KEY,'ined_buddy_drafts_v1'].forEach(k=>localStorage.removeItem(k));location.reload()}};
+}
+function toast(message){const el=document.createElement('div');el.className='toast';el.textContent=message;document.body.appendChild(el);setTimeout(()=>el.remove(),2400)}
+document.querySelectorAll('.nav-link').forEach(b=>b.onclick=()=>{showPage(b.dataset.page);if(window.innerWidth<=768){$('sidebar').classList.add('hidden');$('overlay').classList.remove('active')}});
+showPage('home');
 </script>
 </body>
 </html>
