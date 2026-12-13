@@ -8,7 +8,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 const host = '127.0.0.1';
 const port = Number(process.env.PORT || 3000);
 
-async function readBody(req, limit = 600 * 1024) {
+async function readBody(req, limit = 2 * 1024 * 1024) {
   const chunks = [];
   let size = 0;
   for await (const chunk of req) {
@@ -34,9 +34,12 @@ const server = createServer(async (req, res) => {
     const response = {
       statusCode: 200,
       setHeader(name, value) { res.setHeader(name, value); return this; },
+      writeHead(code, headers) { res.writeHead(code, headers); return this; },
+      write(chunk) { if (!res.headersSent) res.writeHead(this.statusCode); return res.write(chunk); },
+      get headersSent() { return res.headersSent; },
       status(code) { this.statusCode = code; return this; },
       json(value) { sendJson(res, this.statusCode, value); return this; },
-      end() { res.writeHead(this.statusCode); res.end(); return this; },
+      end() { if (!res.headersSent) res.writeHead(this.statusCode); res.end(); return this; },
     };
     try { await chatHandler({ method: req.method, headers: req.headers, body }, response); }
     catch { if (!res.headersSent) sendJson(res, 500, { error: 'Erreur interne du serveur local.' }); }
