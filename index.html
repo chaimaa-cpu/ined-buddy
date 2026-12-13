@@ -103,7 +103,7 @@
   .bubble blockquote{border-left:3px solid var(--accent);padding-left:12px;color:var(--muted);margin:10px 0}
   .msg-actions{display:flex;gap:4px;margin-top:8px;opacity:0;transition:.15s}
   .msg:hover .msg-actions{opacity:1}
-  .msg-actions button{padding:4px 8px;border-radius:6px;font-size:12px;color:var(--muted)}
+  .msg-actions button{padding:4px 8px;border-radius:6px;font-size:11px;color:var(--muted)}
   .msg-actions button:hover{background:var(--panel-2);color:var(--text)}
   .typing{display:inline-flex;gap:4px;padding:4px 0}
   .typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bounce 1.4s infinite}
@@ -111,6 +111,11 @@
   .typing span:nth-child(3){animation-delay:.4s}
   @keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-6px);opacity:1}}
   .input-wrap{padding:16px 20px 20px;background:var(--bg)}
+  .voice-bar{max-width:780px;margin:0 auto 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+  .voice-bar select{padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font:inherit}
+  .voice-bar button{padding:6px 9px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font:inherit}
+  .voice-bar button:hover{border-color:var(--accent)}
+  .voice-status{flex:1;min-width:130px}
   .input-box{max-width:780px;margin:0 auto;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:10px 12px;display:flex;align-items:flex-end;gap:8px;transition:.15s}
   .input-box:focus-within{border-color:var(--accent)}
   .input-box textarea{flex:1;background:none;border:none;color:var(--text);font-size:15px;font-family:inherit;resize:none;outline:none;max-height:200px;line-height:1.5;padding:8px 4px}
@@ -145,6 +150,7 @@
 @media(max-width:900px){.span-3,.span-4{grid-column:span 6}.span-8{grid-column:span 12}}
 @media(max-width:600px){.span-3,.span-4,.span-6{grid-column:span 12}.page-content{padding:20px 14px}.topbar select{max-width:130px}.form-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.mode-hint{display:none}.input-box{padding:8px}.attach-btn{width:30px}.topbar{gap:7px;padding:10px}.topbar h1{font-size:13px}}
+@media(max-width:768px){.msg-actions{opacity:1;flex-wrap:wrap}.voice-bar{gap:6px}.voice-status{flex-basis:100%}}
 @media(max-width:768px){
   .sidebar{
     position:fixed !important;
@@ -321,6 +327,14 @@
           <svg id="sendIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
         </button>
       </div>
+      <div class="voice-bar" aria-label="Commandes vocales">
+        <label for="voiceInputLang">Dictée :</label>
+        <select id="voiceInputLang" aria-label="Langue de dictée"><option value="fr-FR">Français</option><option value="ar-MA">Darija</option></select>
+        <button id="micBtn" type="button" aria-label="Démarrer la dictée">🎙 Dicter</button>
+        <button id="stopSpeechBtn" type="button" hidden>■ Arrêter la lecture</button>
+        <span class="voice-status" id="voiceStatus" aria-live="polite"></span>
+      </div>
+      <div class="muted" style="max-width:780px;margin:0 auto 5px;font-size:10px">La lecture en darija demande une traduction IA et utilise un appel au tuteur.</div>
       <div class="hint">INED Buddy peut faire des erreurs. Vérifie les informations importantes.</div>
     </div>
   </main>
@@ -487,7 +501,7 @@ function appendMessage(role, content, animate=true){
   const w = inner.querySelector('.welcome'); if(w) w.remove();
   const div = document.createElement('div');
   div.className = 'msg ' + role;
-  div.innerHTML = `<div class="avatar">${role === 'user' ? '🧑' : '🎓'}</div><div style="flex:1;min-width:0"><div class="bubble"></div>${role === 'assistant' ? `<div class="msg-actions"><button data-act="copy">📋 Copier</button><button data-act="regen">🔄 Régénérer</button></div>` : ''}</div>`;
+  div.innerHTML = `<div class="avatar">${role === 'user' ? '🧑' : '🎓'}</div><div style="flex:1;min-width:0"><div class="bubble"></div>${role === 'assistant' ? `<div class="msg-actions"><button data-act="copy">📋 Copier</button><button data-act="regen">🔄 Régénérer</button><button data-act="speak-fr">🔊 Lire en français</button><button data-act="speak-darija">🗣 Lire en darija</button></div>` : ''}</div>`;
   const bubble = div.querySelector('.bubble');
   if(role === 'assistant' && !content){
     bubble.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
@@ -502,6 +516,10 @@ function appendMessage(role, content, animate=true){
         setTimeout(()=>b.textContent='📋 Copier', 1500);
       } else if(b.dataset.act === 'regen'){
         regenerate();
+      } else if(b.dataset.act === 'speak-fr'){
+        speakText(bubble.innerText,'fr-FR');
+      } else if(b.dataset.act === 'speak-darija'){
+        speakDarija(bubble.innerText,b);
       }
     };
   });
@@ -592,6 +610,24 @@ async function readAiStream(res,onDelta=()=>{}){
   const reader=res.body.getReader(),decoder=new TextDecoder();let buffer='',full='';
   while(true){const {value,done}=await reader.read();buffer+=decoder.decode(value||new Uint8Array(),{stream:!done});const events=buffer.split('\n\n');buffer=events.pop()||'';for(const event of events)for(const line of event.split('\n')){if(!line.startsWith('data:'))continue;const raw=line.slice(5).trim();if(raw==='[DONE]')continue;let item;try{item=JSON.parse(raw)}catch{continue}if(item.error)throw new Error(item.error);if(item.delta){full+=item.delta;onDelta(item.delta,full)}}if(done)break;}
   return full;
+}
+function speakText(text,lang='fr-FR'){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){$('voiceStatus').textContent='La lecture vocale n’est pas disponible dans ce navigateur.';return}
+  speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(String(text||'').trim());utterance.lang=lang;utterance.rate=1;
+  const voices=speechSynthesis.getVoices(),prefix=lang.startsWith('fr')?'fr':'ar';const voice=voices.find(v=>v.lang.toLowerCase().startsWith(lang.toLowerCase()))||voices.find(v=>v.lang.toLowerCase().startsWith(prefix));if(voice)utterance.voice=voice;
+  const stop=$('stopSpeechBtn'),status=$('voiceStatus');stop.hidden=false;status.textContent=lang.startsWith('fr')?'Lecture en français…':'Lecture en darija…';utterance.onend=()=>{stop.hidden=true;status.textContent='Lecture terminée.'};utterance.onerror=()=>{stop.hidden=true;status.textContent='La lecture vocale a échoué. Essaie une autre voix dans les réglages de ton appareil.'};stop.onclick=()=>{speechSynthesis.cancel();stop.hidden=true;status.textContent='Lecture arrêtée.'};speechSynthesis.speak(utterance);
+}
+async function speakDarija(text,button){
+  const status=$('voiceStatus'),old=button.textContent;button.disabled=true;button.textContent='⏳ Préparation…';status.textContent='Traduction vers la darija…';
+  try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:'Tu traduis fidèlement des explications pédagogiques vers la darija marocaine écrite en arabe. Garde les termes académiques et noms de modules en français, sans les traduire. N’ajoute aucune information. Réponds uniquement avec le texte à lire, sans titre ni commentaire.',messages:[{role:'user',content:String(text||'').slice(0,9000)}]})});if(!response.ok){const error=await response.json().catch(()=>({}));throw new Error(error.error||`Erreur serveur ${response.status}`)}const translation=await readAiStream(response);if(!translation.trim())throw new Error('La traduction est vide.');speakText(translation,'ar-MA');}
+  catch(error){status.textContent=error.message||'Impossible de préparer la lecture en darija.'}
+  finally{button.disabled=false;button.textContent=old}
+}
+function initVoiceInput(){
+  const button=$('micBtn'),status=$('voiceStatus'),input=$('input');const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Recognition){button.disabled=true;button.title='La dictée vocale n’est pas prise en charge par ce navigateur.';status.textContent='Dictée vocale non prise en charge par ce navigateur.';return}
+  let recognition=null,listening=false;
+  button.onclick=()=>{if(listening){recognition?.stop();return}recognition=new Recognition();recognition.lang=$('voiceInputLang').value;recognition.continuous=false;recognition.interimResults=true;recognition.onstart=()=>{listening=true;button.textContent='⏹ Arrêter dictée';status.textContent='Je t’écoute…'};recognition.onresult=event=>{let finalText='',interim='';for(let i=event.resultIndex;i<event.results.length;i++){const phrase=event.results[i][0].transcript;if(event.results[i].isFinal)finalText+=phrase;else interim+=phrase}if(finalText){input.value+=(input.value.trim()?' ':'')+finalText.trim();input.dispatchEvent(new Event('input',{bubbles:true}));input.focus()}status.textContent=interim?`Reconnaissance : ${interim}`:finalText?'Dictée ajoutée au message.':''};recognition.onerror=event=>{const messages={'not-allowed':'Autorise le micro dans le navigateur pour utiliser la dictée.','language-not-supported':'Cette langue de dictée n’est pas disponible sur cet appareil.','no-speech':'Aucune parole détectée. Réessaie.','network':'La reconnaissance vocale nécessite une connexion Internet.'};status.textContent=messages[event.error]||`Dictée interrompue (${event.error}).`};recognition.onend=()=>{listening=false;button.textContent='🎙 Dicter'};try{recognition.start()}catch{status.textContent='La dictée est déjà en cours. Réessaie dans un instant.'}};
 }
 async function streamResponse(conv, bubble, attachment=null){
   isStreaming = true;
@@ -764,6 +800,7 @@ function bindPageActions(){const root=$('pageMount');root.querySelectorAll('[dat
 }
 function toast(message){const el=document.createElement('div');el.className='toast';el.textContent=message;document.body.appendChild(el);setTimeout(()=>el.remove(),2400)}
 document.querySelectorAll('.nav-link').forEach(b=>b.onclick=()=>{showPage(b.dataset.page);if(window.innerWidth<=768){$('sidebar').classList.add('hidden');$('overlay').classList.remove('active')}});
+initVoiceInput();
 showPage('home');
 if(!focusState.paused)startFocusTicker();
 </script>
