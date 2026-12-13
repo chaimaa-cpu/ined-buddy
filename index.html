@@ -175,12 +175,84 @@
     display:block !important;
   }
 }
+
+/* INED Buddy identity refresh: sculpted mark, clearer navigation groups, restrained depth. */
+:root{--accent:#29d4bd;--accent-2:#17ae9d;--brand-violet:#8c78f6;--sidebar-ink:#0c1220}
+[data-theme="light"]{--accent:#078f82;--accent-2:#087d73;--brand-violet:#6554c9;--sidebar-ink:#f5f7fb}
+.sidebar{width:286px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(165deg,rgba(18,25,42,.99) 0%,rgba(14,19,32,.99) 55%,rgba(12,18,31,.99) 100%);border-right:1px solid rgba(110,140,180,.18);box-shadow:10px 0 36px rgba(1,7,20,.18);transition:margin .28s cubic-bezier(.2,.75,.25,1),background .25s}
+.sidebar::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-100px -80px auto auto;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(38,207,190,.13),rgba(106,86,228,.06) 42%,transparent 72%);filter:blur(8px)}
+[data-theme="light"] .sidebar{background:linear-gradient(165deg,#fff 0%,#f5f8fc 100%);box-shadow:8px 0 28px rgba(36,51,84,.08)}
+.sidebar.hidden{margin-left:-286px}
+.sb-brand{display:flex;align-items:center;gap:11px;padding:19px 16px 12px}
+.brand-mark{width:43px;height:43px;display:grid;place-items:center;flex:0 0 43px;border-radius:14px;background:linear-gradient(145deg,rgba(44,216,199,.16),rgba(127,103,236,.21));border:1px solid rgba(135,226,222,.27);box-shadow:inset 1px 1px 0 rgba(255,255,255,.18),0 9px 22px rgba(17,174,171,.19);transform:perspective(420px) rotateY(-10deg) rotateX(5deg);transition:transform .25s,box-shadow .25s}
+.brand-mark svg{width:34px;height:34px;filter:drop-shadow(0 3px 3px rgba(4,9,20,.35))}
+.sb-brand:hover .brand-mark{transform:perspective(420px) rotateY(0) rotateX(0) translateY(-1px);box-shadow:inset 1px 1px 0 rgba(255,255,255,.2),0 12px 26px rgba(17,174,171,.25)}
+.brand-copy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.brand-copy strong{font-size:17px;letter-spacing:-.045em;font-weight:700;color:#f3f7ff}
+[data-theme="light"] .brand-copy strong{color:#182237}
+.brand-copy strong span{color:#55dfd1}
+.brand-copy small{font-size:10px;color:#a3b3c8;letter-spacing:.015em}
+[data-theme="light"] .brand-copy small{color:#697891}
+.brand-status{width:8px;height:8px;border-radius:50%;background:#4ce2b6;box-shadow:0 0 0 4px rgba(76,226,182,.1),0 0 12px rgba(76,226,182,.52)}
+.brand-campus{padding:0 18px 14px 70px;color:#7589a6;font-size:9px;font-weight:700;letter-spacing:.12em}
+.brand-campus span{color:#3ed9c5;padding:0 3px}
+.sb-header{padding:9px 13px 13px;border-bottom:1px solid rgba(130,151,183,.13)}
+.btn-new{min-height:42px;background:linear-gradient(135deg,rgba(33,204,187,.18),rgba(104,84,204,.16));border:1px solid rgba(75,206,199,.25);border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 7px 18px rgba(1,10,22,.18);color:#effffc;font-size:12px;letter-spacing:.01em}
+.btn-new svg{color:#55e4d2}
+.btn-new:hover{background:linear-gradient(135deg,rgba(33,204,187,.28),rgba(104,84,204,.22));border-color:rgba(75,206,199,.42);transform:translateY(-1px);box-shadow:0 10px 24px rgba(4,113,113,.18)}
+.nav-list{padding:7px 9px 8px;border-bottom:1px solid rgba(130,151,183,.13);max-height:53vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(116,143,176,.28) transparent}
+.nav-section{padding:2px 0 7px}.nav-section+.nav-section{border-top:1px solid rgba(130,151,183,.1);padding-top:7px}
+.nav-label,.history-label{padding:8px 10px 5px;color:#71839f;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.15em}
+.nav-link{position:relative;min-height:37px;padding:5px 9px;margin:2px 0;gap:10px;border:1px solid transparent;border-radius:10px;color:#9aa9c0;font-size:12px;letter-spacing:.005em}
+.nav-link:hover{background:rgba(118,143,184,.1);color:#eef4ff;border-color:rgba(147,170,209,.1);transform:translateX(2px)}
+.nav-link.active{background:linear-gradient(105deg,rgba(31,194,182,.17),rgba(94,76,183,.13));border-color:rgba(71,212,197,.17);color:#f3fffe;box-shadow:inset 3px 0 #40d6c5,0 5px 14px rgba(0,0,0,.13)}
+.nav-icon{width:25px;height:25px;display:grid;place-items:center;flex:0 0 25px;border-radius:8px;background:rgba(128,151,189,.09);border:1px solid rgba(156,176,211,.1);color:#9eb2ce;font-size:13px;line-height:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:all .18s}
+.nav-link:hover .nav-icon,.nav-link.active .nav-icon{color:#70e8dc;background:linear-gradient(145deg,rgba(39,210,193,.19),rgba(106,86,208,.16));border-color:rgba(88,216,207,.22);box-shadow:0 3px 10px rgba(12,136,141,.12)}
+.nav-link.active .nav-icon{transform:perspective(180px) rotateY(-8deg) translateZ(2px)}
+.nav-pill{margin-left:auto;padding:2px 6px;border-radius:6px;background:rgba(51,218,198,.12);color:#71e8dc;font-size:8px;font-weight:800;letter-spacing:.08em}
+.sb-tools{padding:8px 13px 4px}.history-label{padding:3px 2px 7px;font-size:8px}
+.search-input{padding:8px 10px;border-radius:9px;background:rgba(7,12,22,.48);border-color:rgba(130,151,183,.16);color:#e6edf8;font-size:11px}
+[data-theme="light"] .search-input{background:#fff;color:#24324a}
+.search-input:focus{border-color:rgba(54,211,195,.65);box-shadow:0 0 0 3px rgba(45,201,188,.09)}
+.sb-list{padding:5px 8px 8px;min-height:42px}.conv-item{padding:8px 10px;border-radius:9px;font-size:12px}.conv-item.active{background:rgba(125,148,188,.12);border:1px solid rgba(146,169,210,.1)}
+.sb-footer{padding:11px 12px;border-top:1px solid rgba(130,151,183,.15);background:linear-gradient(180deg,rgba(20,27,43,.5),rgba(14,20,33,.92));gap:8px}
+[data-theme="light"] .sb-footer{background:linear-gradient(180deg,rgba(245,248,252,.3),rgba(245,248,252,.96))}
+.student-chip{min-width:0;display:flex;align-items:center;gap:9px;flex:1}
+.student-avatar{width:32px;height:32px;display:grid;place-items:center;border-radius:11px;color:#dffffa;font-size:12px;font-weight:800;background:linear-gradient(145deg,#22c8b8,#6960d4);box-shadow:inset 0 1px 0 rgba(255,255,255,.27),0 5px 12px rgba(45,107,179,.22)}
+.student-meta{display:flex;flex-direction:column;gap:3px;min-width:0}.student-meta strong{font-size:10px;color:#e0e8f5;font-weight:600}.student-meta small{font-size:9px;color:#8292aa}
+[data-theme="light"] .student-meta strong{color:#23314a}
+.theme-toggle{width:34px;height:32px;padding:0;border-radius:10px;background:rgba(137,158,194,.1);border:1px solid rgba(137,158,194,.15);font-size:13px;transition:.18s}
+.theme-toggle:hover{background:rgba(44,205,191,.15);border-color:rgba(44,205,191,.3);transform:translateY(-1px)}
+.welcome .logo{width:76px;height:76px;border-radius:23px;background:linear-gradient(145deg,#102d3c,#29264c);border:1px solid rgba(109,227,216,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 15px 34px rgba(12,165,165,.2);transform:perspective(500px) rotateY(-9deg) rotateX(6deg);transition:transform .28s,box-shadow .28s}
+.welcome .logo:hover{transform:perspective(500px) rotateY(0) rotateX(0) translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 20px 42px rgba(12,165,165,.28)}
+.welcome .logo svg{width:52px;height:52px;filter:drop-shadow(0 5px 5px rgba(4,8,21,.4))}
+[data-theme="light"] .welcome .logo{background:linear-gradient(145deg,#d8fbf6,#ece7ff)}
+@media(max-width:768px){.sidebar{width:286px!important}.sidebar.hidden{margin-left:0}.nav-list{max-height:66vh}}
+@media(prefers-reduced-motion:reduce){.sidebar,.brand-mark,.nav-link,.nav-icon,.btn-new,.theme-toggle,.welcome .logo{transition:none!important;animation:none!important}}
+
+/* Keep every navigation group discoverable at typical laptop heights. */
+.sb-brand{padding:14px 14px 8px}.brand-mark{width:40px;height:40px;flex-basis:40px}.brand-mark svg{width:32px;height:32px}
+.brand-campus{padding:0 15px 9px 65px;font-size:8px}.sb-header{padding:6px 12px 10px}.btn-new{min-height:38px}
+.nav-list{padding:5px 8px 7px;max-height:66vh}.nav-section{padding:0 0 4px}.nav-section+.nav-section{padding-top:4px}
+.nav-label{padding:5px 10px 3px;font-size:8px}.nav-link{min-height:30px;padding:3px 8px;gap:8px;font-size:11px}
+.nav-icon{width:22px;height:22px;flex-basis:22px;border-radius:7px;font-size:12px}
+.sb-tools{padding:5px 12px 3px}.history-label{padding:2px 2px 5px;font-size:7px}.search-input{padding:7px 9px;font-size:10px}
+.sb-list{min-height:32px;padding:3px 7px 6px}.sb-footer{padding:9px 11px}.student-avatar{width:29px;height:29px;border-radius:10px}
+@media(max-height:760px){.nav-list{max-height:64vh}.sb-brand{padding-top:11px}.brand-campus{padding-bottom:6px}.sb-header{padding-bottom:7px}}
+
+
 </style>
 </head>
 <body>
 <div class="app">
   <div class="overlay" id="overlay"></div>
   <aside class="sidebar" id="sidebar">
+    <div class="sb-brand" aria-label="INED Buddy, assistant pour les étudiants MDO de première année">
+      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" role="img"><defs><linearGradient id="brand-face-left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#44E2D2"/><stop offset="1" stop-color="#1599B8"/></linearGradient><linearGradient id="brand-face-right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#AA8BFF"/><stop offset="1" stop-color="#6652C9"/></linearGradient></defs><path d="M24 5 42 15 24 25 6 15 24 5Z" fill="#E5FFFA"/><path d="M6 15 24 25v18L6 33V15Z" fill="url(#brand-face-left)"/><path d="M24 25 42 15v18L24 43V25Z" fill="url(#brand-face-right)"/><path d="m13 15 11 6 11-6M24 25v10" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".86"/><path d="m37 4 1.4 3.6L42 9l-3.6 1.4L37 14l-1.4-3.6L32 9l3.6-1.4L37 4Z" fill="#8FF6E8"/></svg></div>
+      <div class="brand-copy"><strong>INED <span>Buddy</span></strong><small>Assistant MDO · 1re année</small></div>
+      <span class="brand-status" title="Assistant pédagogique"></span>
+    </div>
+    <div class="brand-campus">DÉPARTEMENT INED <span>·</span> EST CASABLANCA</div>
     <div class="sb-header">
       <button class="btn-new" id="newChatBtn" onclick="startNewChat()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
@@ -188,24 +260,31 @@
       </button>
     </div>
     <nav class="nav-list" id="appNav" aria-label="Navigation principale">
-      <div class="nav-label">Espace étudiant</div>
-      <button class="nav-link active" data-page="home">⌂ <span>Tableau de bord</span></button>
-      <button class="nav-link" data-page="tutor">✦ <span>Tuteur IA</span></button>
-      <button class="nav-link" data-page="courses">▤ <span>Mes cours</span></button>
-      <button class="nav-link" data-page="documents">▧ <span>Documents</span></button>
-      <button class="nav-link" data-page="mindlab">✺ <span>Mind Lab</span></button>
-      <button class="nav-link" data-page="exams">◷ <span>Examens</span></button>
-      <button class="nav-link" data-page="challenges">◇ <span>Défis INED</span></button>
-      <button class="nav-link" data-page="planner">▦ <span>Planning</span></button>
-      <button class="nav-link" data-page="progress">↗ <span>Ma progression</span></button>
-      <button class="nav-link" data-page="community">◎ <span>Communauté</span></button>
-      <button class="nav-link" data-page="settings">⚙ <span>Profil & réglages</span></button>
+      <section class="nav-section"><div class="nav-label">Espace étudiant</div>
+        <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span><span>Tableau de bord</span></button>
+        <button class="nav-link" data-page="tutor"><span class="nav-icon">✦</span><span>Tuteur IA</span><span class="nav-pill">IA</span></button>
+        <button class="nav-link" data-page="courses"><span class="nav-icon">▤</span><span>Mes cours</span></button>
+      </section>
+      <section class="nav-section"><div class="nav-label">Apprendre</div>
+        <button class="nav-link" data-page="documents"><span class="nav-icon">▧</span><span>Documents</span></button>
+        <button class="nav-link" data-page="mindlab"><span class="nav-icon">✺</span><span>Mind Lab</span></button>
+        <button class="nav-link" data-page="exams"><span class="nav-icon">◷</span><span>Examens</span></button>
+        <button class="nav-link" data-page="challenges"><span class="nav-icon">◇</span><span>Défis INED</span></button>
+      </section>
+      <section class="nav-section"><div class="nav-label">Organisation</div>
+        <button class="nav-link" data-page="planner"><span class="nav-icon">▦</span><span>Planning</span></button>
+        <button class="nav-link" data-page="progress"><span class="nav-icon">↗</span><span>Ma progression</span></button>
+      </section>
+      <section class="nav-section"><div class="nav-label">Communauté & compte</div>
+        <button class="nav-link" data-page="community"><span class="nav-icon">◎</span><span>Communauté</span></button>
+        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span><span>Profil & réglages</span></button>
+      </section>
     </nav>
-    <div class="sb-tools"><input class="search-input" id="searchConversations" type="search" placeholder="⌕  Rechercher une conversation" aria-label="Rechercher une conversation"></div>
+    <div class="sb-tools"><div class="history-label">TES CONVERSATIONS</div><input class="search-input" id="searchConversations" type="search" placeholder="⌕  Rechercher" aria-label="Rechercher une conversation"></div>
     <div class="sb-list" id="convList"></div>
     <div class="sb-footer">
-      <span>INED Buddy · Espace étudiant</span>
-      <button class="theme-toggle" id="themeBtn">🌙 Sombre</button>
+      <div class="student-chip"><span class="student-avatar">M</span><span class="student-meta"><strong>Espace étudiant</strong><small>MDO · 1re année</small></span></div>
+      <button class="theme-toggle" id="themeBtn" aria-label="Changer de thème" title="Changer de thème">🌙</button>
     </div>
   </aside>
   <main class="main">
@@ -367,7 +446,7 @@ function render(){
   const c = currentConv();
   if(!c){
     $('chatTitle').textContent = 'INED Buddy';
-    inner.innerHTML = `<div class="welcome"><div class="logo">🎓</div><h2>Bonjour et bienvenue à l'INED !</h2><p>Je suis INED Buddy, ton assistant pour la première année de la filière Management digital des organisations (MDO). Je t'aide à comprendre tes cours, organiser tes révisions et avancer sereinement dans tes études.</p><div class="suggestions"><div class="sugg" data-q="Présente-moi la filière Management digital des organisations (MDO)"><div class="t">📘 Découvrir la filière MDO</div><div class="d">Une présentation pour les étudiants de première année</div></div><div class="sugg" data-q="Aide-moi à organiser mes révisions de première année en MDO"><div class="t">📚 Organiser mes révisions</div><div class="d">Construire une méthode de travail</div></div><div class="sugg" data-q="Comment bien réussir ma première année en MDO ?"><div class="t">🎯 Réussir ma première année</div><div class="d">Conseils d'intégration et méthode</div></div><div class="sugg" data-q="Explique-moi la différence entre comptabilité financière et comptabilité analytique"><div class="t">💡 Une explication claire</div><div class="d">Comparer deux notions de comptabilité</div></div></div></div>`;
+    inner.innerHTML = `<div class="welcome"><div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="welcome-face-left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#44E2D2"/><stop offset="1" stop-color="#1599B8"/></linearGradient><linearGradient id="welcome-face-right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#AA8BFF"/><stop offset="1" stop-color="#6652C9"/></linearGradient></defs><path d="M24 5 42 15 24 25 6 15 24 5Z" fill="#E5FFFA"/><path d="M6 15 24 25v18L6 33V15Z" fill="url(#welcome-face-left)"/><path d="M24 25 42 15v18L24 43V25Z" fill="url(#welcome-face-right)"/><path d="m13 15 11 6 11-6M24 25v10" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".86"/><path d="m37 4 1.4 3.6L42 9l-3.6 1.4L37 14l-1.4-3.6L32 9l3.6-1.4L37 4Z" fill="#8FF6E8"/></svg></div><h2>Bonjour et bienvenue à l'INED !</h2><p>Je suis INED Buddy, ton assistant pour la première année de la filière Management digital des organisations (MDO). Je t'aide à comprendre tes cours, organiser tes révisions et avancer sereinement dans tes études.</p><div class="suggestions"><div class="sugg" data-q="Présente-moi la filière Management digital des organisations (MDO)"><div class="t">📘 Découvrir la filière MDO</div><div class="d">Une présentation pour les étudiants de première année</div></div><div class="sugg" data-q="Aide-moi à organiser mes révisions de première année en MDO"><div class="t">📚 Organiser mes révisions</div><div class="d">Construire une méthode de travail</div></div><div class="sugg" data-q="Comment bien réussir ma première année en MDO ?"><div class="t">🎯 Réussir ma première année</div><div class="d">Conseils d'intégration et méthode</div></div><div class="sugg" data-q="Explique-moi la différence entre comptabilité financière et comptabilité analytique"><div class="t">💡 Une explication claire</div><div class="d">Comparer deux notions de comptabilité</div></div></div></div>`;
     inner.querySelectorAll('.sugg').forEach(s => s.onclick = () => { $('input').value = s.dataset.q; sendMessage(); });
     return;
   }
