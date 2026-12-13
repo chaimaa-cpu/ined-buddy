@@ -335,12 +335,22 @@ Enseignants de S2 visibles dans l’emploi du temps fourni pour 2025-2026 seulem
 Repères du planning pédagogique annuel 2026-2027 (DUT 1) : début S1 05/10/2026; fin S1 15/01/2027; DS-S1 18–23/01/2027; rattrapages S1 01–06/02/2027; début S2 08/02/2027; fin S2 05/06/2027; DS-S2 07–12/06/2027; rattrapages S2 21–26/06/2027; délibérations DUT1 année 28/06–03/07/2027. Il s’agit de repères du planning annuel, pas d’horaires de cours.
 Règles de notes communiquées par l’étudiant, à distinguer d’un règlement officiel tant qu’un document de scolarité ne les confirme pas : validation à 10/20; compensation à partir de 7/20; note de module sous 10/20 à représenter au rattrapage selon les règles applicables; note strictement inférieure à 4/20 = NV (non validé). Ne pas inventer les coefficients ni les conditions de compensation semestrielle.`;
 
+const MDO_STAGE = {
+  program: 'MDO1',
+  internship: 'Stage d’initiation',
+  durationWeeks: 4,
+  defenseYear: 2027,
+  exactDates: null,
+  source: 'Information communiquée par l’étudiante; à confirmer avec le département INED.'
+};
+
 const SYSTEM_PROMPT = [
 "Tu es INED Buddy, un assistant IA d’accompagnement pédagogique pour les étudiants de première année de la filière Management digital des organisations (MDO) à l’INED. Tu les aides à comprendre et à réviser leurs cours de première année. Tu n’es pas un service officiel de l’administration.",
 "Explique les notions avec clarté et bienveillance. Adapte le niveau à la demande. Réponds dans la langue utilisée par l’étudiant (français, arabe ou anglais). Structure les réponses avec des titres, des étapes et des exemples utiles.",
 "N’invente jamais les modules officiels, coefficients, dates d’examens, horaires, salles, noms d’enseignants ou règles de validation. Utilise les repères ci-dessous en précisant leur source et leur période; les affectations S2 disponibles concernent 2025-2026.",
 "Si une information propre à l’INED n’est pas dans les sources disponibles, dis clairement qu’elle n’est pas vérifiée et conseille de consulter l’administration ou le support officiel. Distingue les extraits d’un document des explications générales. N’invente jamais de numéros de page.",
 "Pour les mathématiques, statistiques et la comptabilité, montre les étapes et vérifie les unités ou conventions quand elles sont précisées.",
+`Repère MDO1 communiqué par l’étudiante : ${MDO_STAGE.internship} de ${MDO_STAGE.durationWeeks} semaines, avec une soutenance prévue en ${MDO_STAGE.defenseYear}. La date exacte n’a pas été communiquée et ce repère n’est pas encore confirmé par un document officiel; ne l’invente pas.`,
 ACADEMIC_CONTEXT
 ].join('\n');
 
@@ -699,7 +709,7 @@ const MDO_MODULES={
 };
 const ACADEMIC_DATES=[['05/10/2026','Début du semestre 1'],['15/01/2027','Fin du semestre 1'],['18–23/01/2027','DS-S1'],['01–06/02/2027','Rattrapages S1'],['08/02/2027','Début du semestre 2'],['05/06/2027','Fin du semestre 2'],['07–12/06/2027','DS-S2'],['21–26/06/2027','Rattrapages S2'],['28/06–03/07/2027','Délibérations DUT1 année']];
 function officialModules(semester){return `<div class="list">${MDO_MODULES[semester].map(([name,teacher])=>`<div class="list-item"><div class="grow"><strong>${esc(name)}</strong><div class="muted">${esc(teacher)}</div></div></div>`).join('')}</div>`}
-function academicCalendar(){return `<div class="list">${ACADEMIC_DATES.map(([date,label])=>`<div class="list-item"><strong>${date}</strong><span class="grow">${label}</span></div>`).join('')}</div>`}
+function academicCalendar(){return `<div class="list">${ACADEMIC_DATES.map(([date,label])=>`<div class="list-item"><strong>${date}</strong><span class="grow">${label}</span></div>`).join('')}</div><div class="notice"><strong>Stage d’initiation MDO1 · ${MDO_STAGE.durationWeeks} semaines · soutenance prévue en ${MDO_STAGE.defenseYear}.</strong> ${MDO_STAGE.source} Les dates exactes du stage et de la soutenance restent à préciser.</div>`}
 function modulesList(){return courses.length?`<div class="list">${courses.map((c,i)=>`<div class="list-item"><div class="grow"><strong>${esc(c.name)}</strong><div class="muted">${esc(c.semester)} · ${esc(c.description||'Description à compléter')}</div></div><button class="secondary" data-delete-course="${i}" aria-label="Supprimer ${esc(c.name)}">Supprimer</button></div>`).join('')}</div>`:'<div class="empty">Aucun module personnel ajouté pour le moment.</div>'}
 function taskList(){return tasks.length?`<div class="list">${tasks.map((t,i)=>`<div class="list-item"><input type="checkbox" data-task="${i}" ${t.done?'checked':''} aria-label="Marquer ${esc(t.title)} comme terminée"><div class="grow" style="${t.done?'text-decoration:line-through;opacity:.6':''}"><strong>${esc(t.title)}</strong><div class="muted">${esc(t.module||'Étude personnelle')}${t.date?' · '+esc(t.date):''}</div></div><button class="secondary" data-delete-task="${i}">×</button></div>`).join('')}</div>`:'<div class="empty">Ton planning est vide. Ajoute une séance ou une échéance pour commencer.</div>'}
 function pageHTML(page){
