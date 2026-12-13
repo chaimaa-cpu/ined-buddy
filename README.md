@@ -31,8 +31,10 @@ The `api/chat.js` handler is a Vercel serverless function. In Vercel, set `LLM_A
 - MDO 1re année reference library with semester 1 and 2 modules, documented instructors, and study planner
 - Local flashcards and concept explanations through the tutor
 - PDF text extraction with page labels; image, text and Markdown import; one-click summaries, revision sheets, quizzes and flashcard generation
+- Page-specific PDF prompts, French/Darija terminology explanations, and guided analysis of a student's attempted answer
 - AI-generated timed multiple-choice practice, with locally saved results
-- Exam-date study plan generated from the student's chosen availability and saved as editable tasks
+- Exam-date study plan generated from the student's chosen availability, saved as editable tasks, and missed sessions can be rescheduled before their saved deadline
+- 25-minute focus sessions with 5-minute breaks, plus a weekly individual challenge with persistent XP and a badge
 - Activity-based challenge XP and progress comparisons from entered results
 - Local profile, light/dark preference, private community drafts and data export
 
